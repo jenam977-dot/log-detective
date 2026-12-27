@@ -34,7 +34,7 @@ log-detective examples/app.log --fail-on never
 ```
 Health 34.0/100 (F)  events=79 errors=59 warnings=1 ...
 Root-cause candidates (incident start 2026-12-27 03:00:00):
-   75.5  [ERROR] x31 database connection pool exhausted waiting=<num> timeout=<num>
+   77.5  [ERROR] x31 database connection pool exhausted waiting=<num> timeout=<num>
          - first seen 0 min after incident start
          - 3 other error type(s) began within 30 min after it
          - preceded by: config loaded: database pool size reduced to 5
@@ -102,6 +102,20 @@ Exit codes: `0` clean, `1` gate tripped, `2` usage/IO error.
   incident timing and cascade order need timestamps.
 - Template mining is heuristic; very free-form messages may over- or
   under-merge. `--top` and JSON output help inspect.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include a minimal reproduction
+(input file or scenario) for bugs, and a failing test for behaviour changes.
+
+```bash
+pip install -e . pytest
+python -m pytest -q
+```
+
+Keep changes small and deterministic: no network calls in tests, no new
+runtime dependencies without discussion, and never print secret values in
+reports or test output.
 
 ## License
 
