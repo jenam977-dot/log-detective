@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rootcause-log-detective"
+version = "0.1.0"
+description = "Cluster log errors, score root-cause candidates, render an incident timeline"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Manas Jena" }]
+keywords = ["logs", "root-cause", "sre", "devops", "cli", "incident"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Logging",
+]
+
+[project.scripts]
+log-detective = "log_detective.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jenam977-dot/log-detective"
+
+[tool.setuptools.packages.find]
+where = ["src"]
